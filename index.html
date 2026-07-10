@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Briefing Form | Lexden Digital</title>
+    <style>
+        :root {
+            --bg-dark: #060b13;
+            --panel-bg: rgba(13, 22, 38, 0.7);
+            --primary-glow: #0072ff;
+            --accent-blue: #00c6ff;
+            --metallic-silver: #cbd5e1;
+            --text-light: #ffffff;
+            --border-glow: rgba(0, 198, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 50% 0%, #0d213f 0%, var(--bg-dark) 70%);
+            color: var(--text-light);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--panel-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-glow);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .brand-logo-text {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin: 0;
+            background: linear-gradient(135deg, #fff 30%, var(--metallic-silver) 70%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-tagline {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--accent-blue);
+            margin: 5px 0 15px 0;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--text-light);
+            text-align: center;
+            margin: 20px 0 5px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 40px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: var(--accent-blue);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 8px;
+            margin-top: 40px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--metallic-silver);
+        }
+
+        .hint {
+            font-weight: normal;
+            font-size: 0.85rem;
+            color: #64748b;
+            display: block;
+            margin-top: -4px;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(5, 10, 20, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            color: var(--text-light);
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px rgba(0, 198, 255, 0.3);
+            background: rgba(5, 10, 20, 0.8);
+        }
+
+        .option-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: normal;
+            cursor: pointer;
+            color: #cbd5e1;
+            transition: color 0.2s;
+        }
+
+        .option-label:hover {
+            color: var(--text-light);
+        }
+
+        input[type="checkbox"], input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
+
+        .inline-input {
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 2px 5px;
+            font-size: 1rem;
+            background: transparent;
+            width: 250px;
+            color: var(--text-light);
+            border-radius: 0;
+        }
+
+        .inline-input:focus {
+            outline: none;
+            border-bottom: 1px solid var(--accent-blue);
+        }
+
+        button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--primary-glow), var(--accent-blue));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 40px;
+            box-shadow: 0 4px 15px rgba(0, 114, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 198, 255, 0.6);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="brand-header">
+        <div class="brand-logo-text">LEXDEN Digital</div>
+        <div class="brand-tagline">Innovate • Transform • Lead</div>
+        <h1>WEBSITE DESIGN QUESTIONNAIRE</h1>
+        <p class="subtitle">Let's coordinate your vision. Fill out this brief to help Lexden Digital engineer your custom solution.</p>
+    </div>
+
+    <form id="questionnaireForm">
+        
+        <h2>SECTION 1: BUSINESS OVERVIEW</h2>
+        
+        <div class="form-group">
+            <label for="bizName">1. What is the official name of your business, project, or website?</label>
+            <input type="text" id="bizName" name="bizName" placeholder="e.g., Acme Corporation">
+        </div>
+
+        <div class="form-group">
+            <label for="bizGoal">2. In simple terms, what is the main goal of this website?</label>
+            <span class="hint">(What do you want the website to achieve for your business?)</span>
+            <textarea id="bizGoal" name="bizGoal" rows="3" placeholder="Describe your main objective..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="bizUnique">3. What makes your business unique?</label>
+            <span class="hint">(Why should customers choose you instead of your competitors?)</span>
+            <textarea id="bizUnique" name="bizUnique" rows="3" placeholder="What sets you apart..."></textarea>
+        </div>
+
+        <h2>SECTION 2: TARGET AUDIENCE & ACTION</h2>
+
+        <div class="form-group">
+            <label for="targetAudience">4. Who are your target customers?</label>
+            <span class="hint">(e.g., Students, working professionals, corporate organizations)</span>
+            <input type="text" id="targetAudience" name="targetAudience" placeholder="Describe your target market">
+        </div>
+
+        <div class="form-group">
+            <label>5. What is the most important action you want visitors to take on your website?</label>
+            <span class="hint">(Please select only one primary action)</span>
+            <div class="option-group">
+                <label class="option-label"><input type="radio" name="primaryAction" value="Buy a product or pay for a service online"> Buy a product or pay for a service online</label>
+                <label class="option-label"><input type="radio" name="primaryAction" value="Read our articles, blog posts, or company story"> Read our articles, blog posts, or company story</label>
+                <label class="option-label"><input type="radio" name="primaryAction" value="Watch videos or download files"> Watch videos or download files</label>
+                <label class="option-label"><input type="radio" name="primaryAction" value="Contact us via phone call or email"> Contact us via phone call or email</label>
+                <label class="option-label">
+                    <input type="radio" name="primaryAction" value="Other" id="otherRadio"> 
+                    Other: <input type="text" id="primaryActionOtherText" class="inline-input" placeholder="Please specify">
+                </label>
+            </div>
+        </div>
+
+        <h2>SECTION 3: DESIGN & LOOK</h2>
+
+        <div class="form-group">
+            <label for="brandColors">6. What are your preferred brand colors for the website?</label>
+            <input type="text" id="brandColors" name="brandColors" placeholder="e.g., Royal Blue, Matte Gold">
+        </div>
+
+        <div class="form-group">
+            <label>7. Please share links or names of 1 or 2 websites you like:</label>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <input type="text" id="inspirationWeb1" placeholder="Website reference 1">
+                <input type="text" id="inspirationWeb2" placeholder="Website reference 2">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>8. Do you have your brand assets ready? (Logo, copy, and visual media assets)</label>
+            <div class="option-group">
+                <label class="option-label"><input type="radio" name="assetsStatus" value="Yes, everything is ready."> Yes, everything is ready.</label>
+                <label class="option-label"><input type="radio" name="assetsStatus" value="I have some, but I will need help with the rest."> I have some, but I will need help with the rest.</label>
+                <label class="option-label"><input type="radio" name="assetsStatus" value="No, I don't have any yet."> No, I don't have any yet.</label>
+            </div>
+        </div>
+
+        <h2>SECTION 4: WEBSITE FEATURES</h2>
+
+        <div class="form-group">
+            <label>9. Which of these features does your website need?</label>
+            <span class="hint">(Tick all that apply)</span>
+            <div class="option-group">
+                <label class="option-label"><input type="checkbox" name="features" value="Online Store (E-commerce Payments)"> <strong>Online Store:</strong> To sell products and accept online payments.</label>
+                <label class="option-label"><input type="checkbox" name="features" value="User Portals / Accounts"> <strong>User Accounts:</strong> For customer registration and login portals.</label>
+                <label class="option-label"><input type="checkbox" name="features" value="Direct Contact Form"> <strong>Contact Form:</strong> For direct lead delivery to email.</label>
+                <label class="option-label"><input type="checkbox" name="features" value="Media Streams / Players"> <strong>Media Player:</strong> To host video or audio content.</label>
+                <label class="option-label"><input type="checkbox" name="features" value="WhatsApp Chat Integrations"> <strong>WhatsApp Integration:</strong> Instant communication anchor buttons.</label>
+                <label class="option-label"><input type="checkbox" name="features" value="Blog / Editorial Feed"> <strong>Blog/News Section:</strong> Dynamic article updates.</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="specialRequests">10. Are there any other special features or requests you would like to add?</label>
+            <textarea id="specialRequests" rows="3" placeholder="Additional specifications..."></textarea>
+        </div>
+
+        <button type="submit">
+            Submit Brief to Lexden Digital via WhatsApp
+        </button>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById('questionnaireForm');
+    const WHATSAPP_NUM = "2349129319257";
+    const STORAGE_KEY = 'lexden_brief_autosave';
+
+    // Autosave functionality
+    form.addEventListener('input', () => {
+        const data = {
+            bizName: document.getElementById('bizName').value,
+            bizGoal: document.getElementById('bizGoal').value,
+            bizUnique: document.getElementById('bizUnique').value,
+            targetAudience: document.getElementById('targetAudience').value,
+            brandColors: document.getElementById('brandColors').value,
+            inspirationWeb1: document.getElementById('inspirationWeb1').value,
+            inspirationWeb2: document.getElementById('inspirationWeb2').value,
+            specialRequests: document.getElementById('specialRequests').value,
+            primaryActionOtherText: document.getElementById('primaryActionOtherText').value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if(saved) {
+            const data = JSON.parse(saved);
+            Object.keys(data).forEach(id => {
+                const el = document.getElementById(id);
+                if(el) el.value = data[id];
+            });
+        }
+    });
+
+    // Form formatting and WhatsApp execution
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const bizName = document.getElementById('bizName').value || "Not Stated";
+        const bizGoal = document.getElementById('bizGoal').value || "Not Stated";
+        const bizUnique = document.getElementById('bizUnique').value || "Not Stated";
+        const targetAudience = document.getElementById('targetAudience').value || "Not Stated";
+        
+        let primaryAction = document.querySelector('input[name="primaryAction"]:checked')?.value || "Not Chosen";
+        if(primaryAction === "Other") {
+            primaryAction = "Other: " + (document.getElementById('primaryActionOtherText').value || "Not Specified");
+        }
+
+        const brandColors = document.getElementById('brandColors').value || "Not Stated";
+        const web1 = document.getElementById('inspirationWeb1').value || "None";
+        const web2 = document.getElementById('inspirationWeb2').value || "None";
+        const assets = document.querySelector('input[name="assetsStatus"]:checked')?.value || "Not Chosen";
+
+        const features = [];
+        document.querySelectorAll('input[name="features"]:checked').forEach(cb => features.push(`- ${cb.value}`));
+        const featureList = features.length > 0 ? features.join('\n') : "None checked";
+
+        const specialRequests = document.getElementById('specialRequests').value || "None";
+
+        // Structured Layout Formulation
+        const messageText = 
+`⚡ *NEW WEBSITE BRIEF RECEIVED* ⚡
+Company Host: *LEXDEN DIGITAL*
+
+💼 *SECTION 1: BUSINESS OVERVIEW*
+• *Business Name:* ${bizName}
+• *Main Goal:* ${bizGoal}
+• *Unique Edge:* ${bizUnique}
+
+👥 *SECTION 2: TARGET & GOALS*
+• *Target Customers:* ${targetAudience}
+• *Key Target Action:* ${primaryAction}
+
+🎨 *SECTION 3: AESTHETICS & DESIGN*
+• *Brand Colors:* ${brandColors}
+• *Reference Web 1:* ${web1}
+• *Reference Web 2:* ${web2}
+• *Asset Status:* ${assets}
+
+⚙️ *SECTION 4: SYSTEM FUNCTIONS*
+*Selected Features:*
+${featureList}
+
+📝 *ADDITIONAL NOTES:*
+${specialRequests}`;
+
+        // Launch Application
+        const encodedMessage = encodeURIComponent(messageText);
+        window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodedMessage}`, '_blank');
+    });
+</script>
+
+</body>
+</html>
